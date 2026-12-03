@@ -85,6 +85,19 @@ class ProductSyncGalleryTest extends TestCase
         );
     }
 
+    public function testProductProcessingProfileOverridesTheShopDefault(): void
+    {
+        $this->client->method('request')->willReturn(['results' => [['readiness_state_id' => 111]]]);
+        $method = new \ReflectionMethod(ProductSync::class, 'getReadinessStateId');
+        $method->setAccessible(true);
+        $product = $this->getMockBuilder(Product::class)->disableOriginalConstructor()->onlyMethods([])->getMock();
+
+        $this->assertSame(111, $method->invoke($this->sync, $product, 'shop'));
+
+        $product->setData('etsy_readiness_state_id', '222');
+        $this->assertSame(222, $method->invoke($this->sync, $product, 'shop'));
+    }
+
     protected function tearDown(): void
     {
         foreach (glob($this->dir . '/*') ?: [] as $file) {

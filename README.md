@@ -22,6 +22,7 @@ A lightweight database queue and cron worker do the Etsy work in the background.
 - **Smart tags:** built from meta keywords, cleaned of forbidden characters, capped at 20 characters, falling back to the product title.
 - **Gallery sync:** up to 20 images, in Magento's gallery order.
 - **Safeguards:** *Strict* mode stops the sync and alerts you; *Lenient* mode drops unsupported options and logs a warning.
+- **Per-product processing profile:** give a slower item its own Etsy processing time from the product page.
 
 ## 🚀 Free vs Pro
 This free edition syncs up to **20 products**. [Etsy Integration Pro](https://www.blueprint3d.dev/modules/etsy-integration-pro) adds unlimited products, bulk actions, configurable variations, price markup rules and image auto-crop.

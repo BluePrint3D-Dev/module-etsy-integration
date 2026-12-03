@@ -150,7 +150,7 @@ class ProductSync
 
         try {
             $shippingProfileId = $this->getDefaultShippingProfileId($shopId);
-            $readinessStateId = $this->getDefaultReadinessStateId($shopId);
+            $readinessStateId = $this->getReadinessStateId($product, $shopId);
 
             // 1. Build Payload (Delegated to PayloadBuilder for Pro Price Rule plugin interception)
             $payload = $this->payloadBuilder->build($product, (int)$shippingProfileId, (int)$readinessStateId);
@@ -546,6 +546,21 @@ class ProductSync
         }
 
         throw new LocalizedException(__('No Shipping Profiles found on this Etsy account.'));
+    }
+
+    /**
+     * The product's own processing profile when one is chosen, otherwise the shop's default.
+     *
+     * @param Product $product
+     * @param string|int $shopId
+     * @return int
+     * @throws LocalizedException
+     */
+    private function getReadinessStateId(Product $product, $shopId): int
+    {
+        $override = (int)$product->getData('etsy_readiness_state_id');
+
+        return $override > 0 ? $override : $this->getDefaultReadinessStateId($shopId);
     }
 
     /**
